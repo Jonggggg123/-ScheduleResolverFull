@@ -1,0 +1,40 @@
+import 'package:flutter/material.dart';
+import '/models/tasks_model.dart';
+import 'package:uuid/uuid.dart';
+
+class ScheduleProvider extends ChangeNotifier {
+  final List<TaskModel> _tasks = [];
+  final Uuid _uuid = const Uuid();
+
+  List<TaskModel> get task => _tasks;
+
+  void addTask({
+    required String title, required String category, required DateTime date,
+    required TimeOfDay startTime, required TimeOfDay endTime,
+    required int urgency, required int importance,
+    required double estimatedEffortHours, required String energyLevel,
+  }) {
+    final newTask = TaskModel(
+        id: _uuid.v4(),
+        title: title,
+        category: category,
+        date: date,
+        startTime: startTime,
+        endTime: endTime,
+        urgency: urgency,
+        importance: importance,
+        estimatedEffortHours: estimatedEffortHours,
+        energyLevel: energyLevel
+    );
+    _tasks.add(newTask);
+    notifyListeners();
+  }
+  List<TaskModel> get tasks => _tasks; // Ensure this is plural 'tasks'
+
+  void removeTask(String id) {
+    _tasks.removeWhere((t) => t.id == id);
+    notifyListeners(); // This line makes the Dashboard refresh automatically
+
+  }
+
+}
