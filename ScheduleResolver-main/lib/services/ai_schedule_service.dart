@@ -10,7 +10,7 @@ class AiScheduleService extends ChangeNotifier {
   String? _errorMessage;
 
   // WARNING: In a real app, move this to a .env file or secure storage
-  final String _apiKey = "AIzaSyD2kT-rjpp_fovSYyfkKJVWGmWPCfdxTRI";
+  final String _apiKey = "";
 
   ScheduleAnalysis? get currentAnalysis => _currentAnalysis;
   bool get isLoading => _isLoading;
